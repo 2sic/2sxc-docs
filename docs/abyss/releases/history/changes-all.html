@@ -110,6 +110,55 @@
 <hr>
 <h2 id="version-22">Version 22</h2>
 <hr>
+<h3 id="2sxc-v220200-2026-11-25">2sxc v22.02.00 (2026-11-25)</h3>
+<h4 id="highlights">Highlights</h4>
+<ol>
+<li>Major internal rework - composition over inheritance</li>
+<li>Major reduction of internal technical debt for future-proofing and AI preparedness</li>
+<li>Major improvements in architecture thanks to DI magic (keyed services and context-injection)</li>
+</ol>
+<h4 id="major-di-rework">Major DI Rework</h4>
+<ol>
+<li>Major rework of named services, changing mechanism to use standard Keyed Services</li>
+<li>Introducing services with override and the new <code>Ctx&lt;TService&gt;</code> context-specific injection</li>
+<li>Dropped exotic <code>SetInit()</code></li>
+<li>Improved Service Setup around DI</li>
+<li>Introduced a lot of unit tests around DI and context aware injection</li>
+</ol>
+<h4 id="bugfixes">Bugfixes</h4>
+<ol>
+<li>🐞 Deleting elements from a list didn't work in all scenarios</li>
+<li>🐞 Field sharing UIs were broken</li>
+<li>🐞 Edit UI App settings sometimes not working</li>
+<li>🐞☢️ DNN: Fix search integration</li>
+<li>🪲 Fix color coding on entity history dialog</li>
+</ol>
+<h4 id="oqtane-">Oqtane 🩸</h4>
+<ol>
+<li>🩸 Applied workaround to changes in Oqtane, so it runs on 10.03.01</li>
+<li>🩸 Ensure it runs on Oqtane 11</li>
+</ol>
+<h4 id="internal-and-code-hygiene">Internal and Code Hygiene</h4>
+<ol>
+<li>Rework code, almost no more inheritance - make is easier to understand and preparing for more AI rework</li>
+<li>...also for all WebApi Controllers</li>
+<li>Major rework of context initialization at the &quot;border&quot; so no more magic auto-init (more control)</li>
+<li>Major rework using <code>IAppDataContext</code> and <code>IAppWorkContext</code> to more streamline code flow</li>
+<li>Introducing new <code>IDataSourceRawProvider</code> (experimental)</li>
+<li>Introducing the attribute <code>[DeprecatedApi]</code> for docs</li>
+<li>Clean up code so most logic is in the <code>Work</code> DLL and not in WebApi</li>
+<li>Drop <code>ResponseMaker</code> to reduce dependencies on <code>System.Web</code> and <code>HttpContext</code> in work operations</li>
+<li>Drop exotic <code>HttpExceptions</code> - handle conversion at the border</li>
+<li>SysData data sources improvements - <code>ContentTypeField</code> Raw/Model</li>
+<li>Improve code of <code>JsonSerialize</code> with <code>setup()</code></li>
+<li>Renamed / moved <code>IExecutionContext</code> to be <code>ICodeContext</code> and moved down the stack (possible thanks to the <code>Ctx&lt;T&gt;</code>)</li>
+<li>Moving many WebApi controllers from Sxc to Eav to prepare for better standalone integration (into other platforms)</li>
+<li>SysData for BlockController Apps, ContentTypes, Templates (for view/app selection)</li>
+<li>Move CreateInstance from ExCtx to DynamicApi</li>
+<li>Improve models to standardize language handling on models from Entities</li>
+<li>Move IPagePublishing to Eav under different name</li>
+</ol>
+<hr>
 <h3 id="2sxc-v220100-2026-10-29">2sxc v22.01.00 (2026-10-29)</h3>
 <h4 id="highlights">Highlights</h4>
 <ol>
@@ -331,7 +380,8 @@ This is being removed, as the <code>[](xref:ToSic.Sxc.Services.ITypedApiService)
 Since the old API is probably still being used in DNN but not Oqtane, it was moved <em>down</em> to a compatibility layer for DNN only.
 In cases where it was used in Oqtane (truly unexpected), you will need to refactor the code to use the <code>[](xref:ToSic.Sxc.Services.ITypedApiService)</code> instead.</p>
 <ol>
-<li>⬇️🩸 Oqtane: <code>IDynamicCodeService</code> removed.</li>
+<li>🤷🏼‍♂️ The internal class <code>ToSic.Sxc.Apps.App</code> was renamed, all APIs should return the <code>IApp</code>, but if you had any code which explicitly asks for this class, use <code>ToSic.Sxc.Apps.IApp</code></li>
+<li>⬇️🩸 Oqtane: <code>IDynamicCodeService</code> removed (legacy)</li>
 </ol>
 <h4 id="breaking-changes-in-eav-and-2sxc-v2200">Breaking Changes in EAV and 2sxc v22.00</h4>
 <ol>
