@@ -126,7 +126,7 @@ It extends the blank implementation by providing the basic Entity properties <co
 
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">[InternalApi_DoNotUse_MayChangeWithoutNotice]
-public abstract record ModelFromEntityFull : ModelFromEntity, IModelFromEntity, IModelFromData, IModelSetup&lt;IEntity&gt;, IEquatable&lt;ModelFromEntity&gt;, IModelFromEntityBasic, ICanBeEntity, IEquatable&lt;ModelFromEntityFull&gt;</code></pre>
+public abstract record ModelFromEntityFull : ModelFromEntity, IModelFromEntity, IModelFromData, IModelSetup&lt;IEntity&gt;, IModelSetup&lt;ModelEntityWithLanguagesOption&gt;, IEquatable&lt;ModelFromEntity&gt;, IModelFromEntityBasic, ICanBeEntity, IEquatable&lt;ModelFromEntityFull&gt;</code></pre>
   </div>
 
 
@@ -147,6 +147,7 @@ public abstract record ModelFromEntityFull : ModelFromEntity, IModelFromEntity, 
       <div><a class="xref" href="ToSic.Eav.Models.IModelFromEntity.html">IModelFromEntity</a></div>
       <div><a class="xref" href="ToSic.Eav.Models.IModelFromData.html">IModelFromData</a></div>
       <div><a class="xref" href="ToSic.Eav.Models.IModelSetup-1.html">IModelSetup</a>&lt;<a class="xref" href="ToSic.Eav.Data.IEntity.html">IEntity</a>&gt;</div>
+      <div><a class="xref" href="ToSic.Eav.Models.IModelSetup-1.html">IModelSetup</a>&lt;<span class="xref">ModelEntityWithLanguagesOption</span>&gt;</div>
       <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iequatable-1">IEquatable</a>&lt;<a class="xref" href="ToSic.Eav.Models.ModelFromEntity.html">ModelFromEntity</a>&gt;</div>
       <div><a class="xref" href="ToSic.Eav.Models.IModelFromEntityBasic.html">IModelFromEntityBasic</a></div>
       <div><a class="xref" href="ToSic.Eav.Data.ICanBeEntity.html">ICanBeEntity</a></div>
@@ -169,6 +170,9 @@ public abstract record ModelFromEntityFull : ModelFromEntity, IModelFromEntity, 
     <dd>
     <div>
       <a class="xref" href="ToSic.Eav.Models.ModelFromEntity.html#ToSic_Eav_Models_ModelFromEntity_Entity">ModelFromEntity.Entity</a>
+    </div>
+    <div>
+      <a class="xref" href="ToSic.Eav.Models.ModelFromEntity.html#ToSic_Eav_Models_ModelFromEntity_SetupModel_ToSic_Eav_Models_ModelEntityWithLanguagesOption_">ModelFromEntity.SetupModel(ModelEntityWithLanguagesOption)</a>
     </div>
     <div>
       <a class="xref" href="ToSic.Eav.Models.ModelFromEntity.html#ToSic_Eav_Models_ModelFromEntity_Get__1_System_String___0_">ModelFromEntity.Get&lt;T&gt;(string, T)</a>
@@ -253,6 +257,39 @@ public abstract record ModelFromEntityFull : ModelFromEntity, IModelFromEntity, 
 
 
 
+  <a id="ToSic_Eav_Models_ModelFromEntityFull__ctor_" data-uid="ToSic.Eav.Models.ModelFromEntityFull.#ctor*"></a>
+
+  <h3 id="ToSic_Eav_Models_ModelFromEntityFull__ctor_ToSic_Eav_Data_IEntity_System_String___" data-uid="ToSic.Eav.Models.ModelFromEntityFull.#ctor(ToSic.Eav.Data.IEntity,System.String[])">
+  ModelFromEntityFull(IEntity, string?[])
+  <a class="header-action link-secondary" title="View source" href="https://github.com/2sic/eav-server/blob/develop/ToSic.Eav.Data/Models/ModelFromEntityFull.cs/#L24"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected ModelFromEntityFull(IEntity entity, string?[] languages)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>entity</code> <a class="xref" href="ToSic.Eav.Data.IEntity.html">IEntity</a></dt>
+    <dd></dd>
+    <dt><code>languages</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
   <h2 class="section" id="properties">Properties
 </h2>
 
@@ -261,7 +298,7 @@ public abstract record ModelFromEntityFull : ModelFromEntity, IModelFromEntity, 
 
   <h3 id="ToSic_Eav_Models_ModelFromEntityFull_Guid" data-uid="ToSic.Eav.Models.ModelFromEntityFull.Guid">
   Guid
-  <a class="header-action link-secondary" title="View source" href="https://github.com/2sic/eav-server/blob/develop/ToSic.Eav.Data/Models/ModelFromEntityFull.cs/#L32"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/2sic/eav-server/blob/develop/ToSic.Eav.Data/Models/ModelFromEntityFull.cs/#L36"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>The entity guid, as quick, nice accessor.</p>
@@ -294,7 +331,7 @@ public abstract record ModelFromEntityFull : ModelFromEntity, IModelFromEntity, 
 
   <h3 id="ToSic_Eav_Models_ModelFromEntityFull_Id" data-uid="ToSic.Eav.Models.ModelFromEntityFull.Id">
   Id
-  <a class="header-action link-secondary" title="View source" href="https://github.com/2sic/eav-server/blob/develop/ToSic.Eav.Data/Models/ModelFromEntityFull.cs/#L29"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/2sic/eav-server/blob/develop/ToSic.Eav.Data/Models/ModelFromEntityFull.cs/#L33"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>The entity id, as quick, nice accessor.</p>
@@ -327,7 +364,7 @@ public abstract record ModelFromEntityFull : ModelFromEntity, IModelFromEntity, 
 
   <h3 id="ToSic_Eav_Models_ModelFromEntityFull_Title" data-uid="ToSic.Eav.Models.ModelFromEntityFull.Title">
   Title
-  <a class="header-action link-secondary" title="View source" href="https://github.com/2sic/eav-server/blob/develop/ToSic.Eav.Data/Models/ModelFromEntityFull.cs/#L24"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/2sic/eav-server/blob/develop/ToSic.Eav.Data/Models/ModelFromEntityFull.cs/#L28"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>The title as string.</p>

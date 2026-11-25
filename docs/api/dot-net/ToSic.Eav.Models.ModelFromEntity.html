@@ -125,7 +125,7 @@ Class ModelFromEntity  <a class="header-action link-secondary" title="View sourc
 
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">[InternalApi_DoNotUse_MayChangeWithoutNotice]
-public abstract record ModelFromEntity : IModelFromEntity, IModelFromData, IModelSetup&lt;IEntity&gt;, ICanBeEntity, IEquatable&lt;ModelFromEntity&gt;</code></pre>
+public abstract record ModelFromEntity : IModelFromEntity, IModelFromData, IModelSetup&lt;IEntity&gt;, IModelSetup&lt;ModelEntityWithLanguagesOption&gt;, ICanBeEntity, IEquatable&lt;ModelFromEntity&gt;</code></pre>
   </div>
 
 
@@ -145,6 +145,7 @@ public abstract record ModelFromEntity : IModelFromEntity, IModelFromData, IMode
       <div><a class="xref" href="ToSic.Eav.Models.IModelFromEntity.html">IModelFromEntity</a></div>
       <div><a class="xref" href="ToSic.Eav.Models.IModelFromData.html">IModelFromData</a></div>
       <div><a class="xref" href="ToSic.Eav.Models.IModelSetup-1.html">IModelSetup</a>&lt;<a class="xref" href="ToSic.Eav.Data.IEntity.html">IEntity</a>&gt;</div>
+      <div><a class="xref" href="ToSic.Eav.Models.IModelSetup-1.html">IModelSetup</a>&lt;<span class="xref">ModelEntityWithLanguagesOption</span>&gt;</div>
       <div><a class="xref" href="ToSic.Eav.Data.ICanBeEntity.html">ICanBeEntity</a></div>
       <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iequatable-1">IEquatable</a>&lt;<a class="xref" href="ToSic.Eav.Models.ModelFromEntity.html">ModelFromEntity</a>&gt;</div>
     </dd>
@@ -189,7 +190,7 @@ To use the <strong>class</strong> based implementation (for example in DNN code 
 
   <h3 id="ToSic_Eav_Models_ModelFromEntity__ctor" data-uid="ToSic.Eav.Models.ModelFromEntity.#ctor">
   ModelFromEntity()
-  <a class="header-action link-secondary" title="View source" href="https://github.com/2sic/eav-server/blob/develop/ToSic.Eav.Data/Models/ModelFromEntity.cs/#L32"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/2sic/eav-server/blob/develop/ToSic.Eav.Data/Models/ModelFromEntity.cs/#L33"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Empty constructor, mainly for factories which <strong>must</strong> call the Setup(...)
@@ -220,7 +221,7 @@ To use the <strong>class</strong> based implementation (for example in DNN code 
 
   <h3 id="ToSic_Eav_Models_ModelFromEntity__ctor_ToSic_Eav_Data_IEntity_" data-uid="ToSic.Eav.Models.ModelFromEntity.#ctor(ToSic.Eav.Data.IEntity)">
   ModelFromEntity(IEntity)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/2sic/eav-server/blob/develop/ToSic.Eav.Data/Models/ModelFromEntity.cs/#L38"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/2sic/eav-server/blob/develop/ToSic.Eav.Data/Models/ModelFromEntity.cs/#L39"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Standard constructor providing the entity during construction.</p>
@@ -249,6 +250,39 @@ To use the <strong>class</strong> based implementation (for example in DNN code 
 
 
 
+  <a id="ToSic_Eav_Models_ModelFromEntity__ctor_" data-uid="ToSic.Eav.Models.ModelFromEntity.#ctor*"></a>
+
+  <h3 id="ToSic_Eav_Models_ModelFromEntity__ctor_ToSic_Eav_Data_IEntity_System_String___" data-uid="ToSic.Eav.Models.ModelFromEntity.#ctor(ToSic.Eav.Data.IEntity,System.String[])">
+  ModelFromEntity(IEntity, string?[])
+  <a class="header-action link-secondary" title="View source" href="https://github.com/2sic/eav-server/blob/develop/ToSic.Eav.Data/Models/ModelFromEntity.cs/#L41"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected ModelFromEntity(IEntity entity, string?[] languages)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>entity</code> <a class="xref" href="ToSic.Eav.Data.IEntity.html">IEntity</a></dt>
+    <dd></dd>
+    <dt><code>languages</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
   <h2 class="section" id="properties">Properties
 </h2>
 
@@ -257,7 +291,7 @@ To use the <strong>class</strong> based implementation (for example in DNN code 
 
   <h3 id="ToSic_Eav_Models_ModelFromEntity_Entity" data-uid="ToSic.Eav.Models.ModelFromEntity.Entity">
   Entity
-  <a class="header-action link-secondary" title="View source" href="https://github.com/2sic/eav-server/blob/develop/ToSic.Eav.Data/Models/ModelFromEntity.cs/#L46"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/2sic/eav-server/blob/develop/ToSic.Eav.Data/Models/ModelFromEntity.cs/#L49"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>The underlying entity.
@@ -295,7 +329,7 @@ So it's only accessible from within the object (protected).</p>
 
   <h3 id="ToSic_Eav_Models_ModelFromEntity_GetThis__1___0_System_String_" data-uid="ToSic.Eav.Models.ModelFromEntity.GetThis``1(``0,System.String)">
   GetThis&lt;T&gt;(T?, string)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/2sic/eav-server/blob/develop/ToSic.Eav.Data/Models/ModelFromEntity.cs/#L88"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/2sic/eav-server/blob/develop/ToSic.Eav.Data/Models/ModelFromEntity.cs/#L97"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Get a value from the underlying entity, whose name matches the property requesting this.
@@ -344,7 +378,7 @@ So if your C# property is called <code>Birthday</code> it will also get the fiel
 
   <h3 id="ToSic_Eav_Models_ModelFromEntity_Get__1_System_String___0_" data-uid="ToSic.Eav.Models.ModelFromEntity.Get``1(System.String,``0)">
   Get&lt;T&gt;(string, T?)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/2sic/eav-server/blob/develop/ToSic.Eav.Data/Models/ModelFromEntity.cs/#L74"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/2sic/eav-server/blob/develop/ToSic.Eav.Data/Models/ModelFromEntity.cs/#L83"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Get a value from the underlying entity.</p>
@@ -378,6 +412,48 @@ So if your C# property is called <code>Birthday</code> it will also get the fiel
     <dd><p>type, should only be string, decimal, bool</p>
 </dd>
   </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="ToSic_Eav_Models_ModelFromEntity_SetupModel_" data-uid="ToSic.Eav.Models.ModelFromEntity.SetupModel*"></a>
+
+  <h3 id="ToSic_Eav_Models_ModelFromEntity_SetupModel_ToSic_Eav_Models_ModelEntityWithLanguagesOption_" data-uid="ToSic.Eav.Models.ModelFromEntity.SetupModel(ToSic.Eav.Models.ModelEntityWithLanguagesOption)">
+  SetupModel(ModelEntityWithLanguagesOption?)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/2sic/eav-server/blob/develop/ToSic.Eav.Data/Models/ModelFromEntity.cs/#L59"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Add the contents to use for the wrapper.
+We are not doing this in the constructor,
+because the object needs to have an empty or DI-compatible constructor.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool SetupModel(ModelEntityWithLanguagesOption? source)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>source</code> <span class="xref">ModelEntityWithLanguagesOption</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p><code>true</code> if all is ok, <code>false</code> if not.
+A typical example would be a wrapper which is setup with <code>null</code> and it cannot work that way.
+On the other hand, if a wrapper is ok with a null source, it would return <code>true</code>.</p>
+</dd>
+  </dl>
+
 
 
 

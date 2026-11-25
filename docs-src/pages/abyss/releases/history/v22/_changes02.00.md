@@ -3,6 +3,7 @@
 
 #### Highlights
 
+1. Support for Oqtane 10.3.1 and Oqtane 11
 1. Major internal rework - composition over inheritance
 1. Major reduction of internal technical debt for future-proofing and AI preparedness
 1. Major improvements in architecture thanks to DI magic (keyed services and context-injection)
