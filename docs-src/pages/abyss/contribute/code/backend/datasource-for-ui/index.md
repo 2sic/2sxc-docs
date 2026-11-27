@@ -4,7 +4,7 @@ uid: Abyss.Contribute.Code.Backend.DataSourceForUi.Index
 
 # DataSource for UI
 
-[!include["_contributors-only.md"](../_contributors-only.md)]
+[!include["_contributors-only.md"](../../_contributors-only.md)]
 
 ## Purpose
 

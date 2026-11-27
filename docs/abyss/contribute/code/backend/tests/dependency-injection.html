@@ -150,36 +150,10 @@ So in most tests we're starting to apply a <code>Startup</code> class inside eac
 This happens through the <strong>namespace</strong>, not through the physical folders.</p>
 <p>This setup allows you to quickly reuse a setup, and specify it to be very specific to all the tests in the same namespace.
 In will then be available as a service in the test.</p>
-<pre><code class="lang-csharp">using ToSic.Sys.DI;
-using ToSic.Sys.Services.Switchable.Mocks;
-
-namespace ToSic.Sys.Services.Switchable;
-
-public class VerifySwitchableService(ServiceSwitcher&lt;IMockSwitchableService&gt; switcher)
-{
-    public class Startup() : QuickStartup(s =&gt; s.AddMockSwitchableAndCoreServices());
-
-    [Fact]
-    public void FindKeepService() =&gt;
-        Equal(MockSwitchableKeep.Name, switcher.Value.NameId);
-
-    [Fact]
-    public void Has3Services() =&gt;
-        Equal(3, switcher.AllServices.Count);
-
-    [Fact]
-    public void NotCreateBeforeButCreatedAfter()
-    {
-        False(switcher.IsValueCreated, &quot;shouldn't be created at first&quot;);
-        var x = switcher.Value;
-        True(switcher.IsValueCreated, &quot;should be created afterwards&quot;);
-    }
-
-    [Fact]
-    public void FindFallbackByName() =&gt;
-        Equal(MockSwitchableFallback.Name, switcher.ByNameId(MockSwitchableFallback.Name)?.NameId);
-}
-</code></pre><h2 id="unit-tests-with-dependency-injection-by-sub-class">Unit Tests With Dependency Injection <em>by Sub Class</em></h2>
+<div class="WARNING">
+Warning
+<p>It looks like the sample you are looking for does not exist.</p>
+</div><h2 id="unit-tests-with-dependency-injection-by-sub-class">Unit Tests With Dependency Injection <em>by Sub Class</em></h2>
 <p>Every test class can specify its own DI setup by using an <code>Startup</code> sub class.
 This is the preferred method for many isolated tests, the syntax is like this:</p>
 <pre><code class="lang-csharp">/// &lt;summary&gt;

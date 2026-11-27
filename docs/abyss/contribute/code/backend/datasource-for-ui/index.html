@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html>
+  <!-- 2sxc docs -->
+  <head>
+    <meta charset="utf-8">
+      <title>DataSource for UI | 2sxc 22 for Dnn and Oqtane </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="DataSource for UI | 2sxc 22 for Dnn and Oqtane ">
+      
+      <link rel="icon" href="../../../../../assets/favicon.ico">
+      <link rel="stylesheet" href="../../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/2sic/2sxc-docs/blob/main/docs-src/pages/abyss/contribute/code/backend/datasource-for-ui/index.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">      
+  </head>
+
+  <script type="module" src="./../../../../../public/docfx.min.js"></script>
+
+  <script>
+    const theme = localStorage.getItem('theme') || 'auto'
+    document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+  </script>
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=GTM-PH2TVNW"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'GTM-PH2TVNW');
+  </script>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../../../index.html">
+            <img id="logo" class="svg" src="../../../../../assets/logos/vcurrent/50.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+
+
+
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+
+                <a class="btn btn-sm border-0 text-nowrap version-button" xstyle="padding: 10px 0 0 0; width: 25px" href="https://go.2sxc.org/docs-versions" target="_blank">
+                  &nbsp; v22 <i class="bi bi-caret-down-fill fs-6"></i>
+                </a>
+              </form>
+
+
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" style="margin-top: -.65em; margin-left: -.8em" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        
+
+        <article data-uid="Abyss.Contribute.Code.Backend.DataSourceForUi.Index">
+<h1 id="datasource-for-ui">DataSource for UI</h1>
+
+<div class="WARNING">
+<h5>Warning</h5>
+<p>This is meant for people who want to contribute to the underlying source code of 2sxc and EAV.</p>
+<p>If you only want to USE 2sxc / EAV, then <strong>you do NOT need this</strong>.</p>
+</div>
+<h2 id="purpose">Purpose</h2>
+<p>Use a DataSource to provide data for the UI.
+The UI can request this data through the existing <code>System.SysData</code> query, so a new list does not need its own WebApi controller and route.
+The DataSource handles configuration and output streams, existing backend services still perform the actual work.</p>
+<p>This guide describes the internal backend pattern, including the v22 raw-model APIs.
+Start with the <a class="xref" href="../index.html">backend development setup</a>.</p>
+<h2 id="how-the-request-works">How the Request Works</h2>
+<ol>
+<li>The UI calls <code>app/auto/query/System.SysData/Default</code>, supplying <code>appId</code>, <code>SysDataSource</code>, and any source-specific parameters.</li>
+<li>The <code>System.SysData</code> query uses the <code>SysData</code> DataSource to find the requested source in <code>DataSourceCatalog</code>.</li>
+<li><code>SysData</code> checks the source's <code>DataConfidentiality</code> against the current user.</li>
+<li>It creates the source with the current app identity and lookup engine, exposing query-string parameters as configuration values.</li>
+<li>The requested output streams are evaluated and serialized through the query API.</li>
+</ol>
+<p>For example, this relative URL requests the languages of app 42:</p>
+<pre><code class="lang-http">GET app/auto/query/System.SysData/Default?appId=42&amp;SysDataSource=System.AppLanguages&amp;$casing=camel
+</code></pre>
+<p>The URL is relative to the 2sxc API root and needs the usual platform and authentication context.
+Use the existing UI HTTP services to supply that context.
+The query response is an object containing stream arrays, even when a source returns only one item.
+With <code>$casing=camel</code>, the default stream is named <code>default</code>.</p>
+<p>Use the actual query name <strong><code>System.SysData</code></strong>.</p>
+<h2 id="define-the-datasource">Define the DataSource</h2>
+<p>A typical UI source derives from <code>CustomDataSource</code> and has a <code>[VisualQuery]</code> attribute.
+The attribute supplies both its lookup names and its access classification, even if the source is hidden from VisualQuery.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NameId</code></td>
+<td>A unique, stable GUID identifying this source. Generate a new one for a new source.</td>
+</tr>
+<tr>
+<td><code>NameIds</code></td>
+<td>A readable alias such as <code>System.AppLanguages</code>, used by <code>SysDataSource</code>. Keep aliases unique.</td>
+</tr>
+<tr>
+<td><code>NiceName</code> and <code>UiHint</code></td>
+<td>A readable name and description.</td>
+</tr>
+<tr>
+<td><code>Type = DataSourceType.System</code></td>
+<td>Classifies this as a system source.</td>
+</tr>
+<tr>
+<td><code>Audience = Audience.System</code></td>
+<td>Hides an internal UI source from the normal VisualQuery chooser.</td>
+</tr>
+<tr>
+<td><code>DataConfidentiality</code></td>
+<td>Determines which users may request it through <code>SysData</code>. Set this explicitly.</td>
+</tr>
+</tbody>
+</table>
+<p>Use <code>[PrivateApi]</code> for internal implementation classes, following the surrounding project conventions.
+<code>Audience</code> and API-documentation attributes do not grant or restrict data access.</p>
+<p>The catalog discovers compiled DataSource types through assembly scanning and resolves their <code>NameId</code> and <code>NameIds</code>.</p>
+<h2 id="define-the-output-model">Define the Output Model</h2>
+<p>For a simple list, define a record implementing <code>IRawEntityAutoConvert</code>.
+Add <code>[ContentType]</code> to describe its generated content type and <code>[ContentTypeTitle]</code> to identify the display title.
+For example, <code>MetadataTargetTypeRaw</code> contains:</p>
+<pre><code class="lang-csharp">[ContentType(
+    Name = &quot;MetadataTargetTypes&quot;,
+    Guid = &quot;52c96a68-c791-439f-a154-7c46c1bfa0d9&quot;,
+    Description = &quot;Metadata target type&quot;,
+    Scope = &quot;System&quot;
+)]
+internal sealed record MetadataTargetTypeRaw(
+    int Id,
+    [property: ContentTypeTitle] string Title,
+    string NameId
+) : IRawEntityAutoConvert;
+</code></pre>
+<p>This is an existing model, use your own name and GUID when creating another one.
+The conversion creates entities for the query pipeline, it does not save these rows as app content.</p>
+<p>Use <code>ProvideOutRaw</code> for these models so the DataFactory performs the conversion to <code>IEntity</code>.
+<code>IRawEntityAutoConvert</code> handles automatic property conversion.</p>
+<p>See <a class="xref" href="raw-data.html">Raw Data Returned by DataSources</a> for all supported raw shapes, conversion behavior, factory options, relationships, and links to real implementations.</p>
+<h2 id="register-lazy-output-streams">Register Lazy Output Streams</h2>
+<p>Register callbacks in the constructor, and load data inside those callbacks.
+The catalog can construct a source just to inspect its stream names, before it has the app configuration needed to load data.</p>
+<p>For example, <code>MetadataTargetTypes</code> registers its default output like this:</p>
+<pre><code class="lang-csharp">public MetadataTargetTypes(Dependencies services)
+    : base(services, logName: &quot;Ds.MetaTg&quot;)
+{
+    ProvideOutRaw(GetList);
+}
+</code></pre>
+<p><code>GetList</code> is only called when the stream is evaluated and returns <code>MetadataTargetTypeRaw</code> records.</p>
+<p>Without a <code>name</code>, <code>ProvideOutRaw</code> registers <code>Default</code>.
+For multiple result sets, register a callback for each named stream.</p>
+<h2 id="read-request-parameters">Read Request Parameters</h2>
+<p>Use <code>[Configuration]</code> properties and <code>Configuration.GetThis()</code> rather than reading HTTP parameters directly.
+For example, <code>SharedFields</code> declares:</p>
+<pre><code class="lang-csharp">[Configuration(Fallback = &quot;0&quot;)]
+public int AttributeId =&gt; Configuration.GetThis(fallback: 0);
+</code></pre>
+<p>The UI can supply the value through the same query request:</p>
+<pre><code class="lang-http">GET app/auto/query/System.SysData/Default?appId=42&amp;SysDataSource=System.SharedFields&amp;AttributeId=123&amp;$casing=camel
+</code></pre>
+<p><code>SysDataSource</code> selects the source; <code>AttributeId</code> becomes configuration for that source.
+Use <code>AppId</code> from the initialized DataSource for app-scoped work.
+Give optional settings explicit fallbacks, and validate required values before passing them to backend services.</p>
+<h2 id="apply-permissions">Apply Permissions</h2>
+<p><code>SysData</code> calls <code>DataSourceInfo.IsAllowed(user)</code> before constructing the requested source.
+The current implementation in <code>DataConfidentialityHelper</code> uses these rules:</p>
+<table>
+<thead>
+<tr>
+<th><code>DataConfidentiality</code></th>
+<th>Required user property</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Public</code></td>
+<td>No role requirement at this check</td>
+</tr>
+<tr>
+<td><code>Internal</code></td>
+<td><code>IsContentEditor</code></td>
+</tr>
+<tr>
+<td><code>Confidential</code></td>
+<td><code>IsSiteAdmin</code></td>
+</tr>
+<tr>
+<td><code>System</code></td>
+<td><code>IsSystemAdmin</code></td>
+</tr>
+<tr>
+<td><code>Unknown</code> (the default)</td>
+<td><code>IsSystemAdmin</code></td>
+</tr>
+<tr>
+<td><code>Never</code></td>
+<td>Always denied</td>
+</tr>
+</tbody>
+</table>
+<p>These are the source-level checks, in addition to the surrounding query/API permissions.
+In particular, <code>Internal</code> does not mean any logged-in user.
+The classification does not replace those checks or automatically protect every other way of constructing a DataSource.</p>
+<p>When migrating an old GET endpoint, review its authorization and output fields before replacing it.</p>
+<h2 id="call-it-from-the-ui">Call It from the UI</h2>
+<p>In <code>eav-ui</code>, use <code>SysDataService</code> to build the request and handle the stream wrapper.
+For example, from a service or component where <code>SysDataService</code> is already provided:</p>
+<pre><code class="lang-typescript">private readonly sysData = inject(SysDataService);
+
+readonly languages = this.sysData.get&lt;LanguageStatus&gt;({
+  source: 'System.AppLanguages',
+});
+</code></pre>
+<p>Here <code>LanguageStatus</code> is the UI model matching the returned fields.
+The helper supplies <code>appId</code>, <code>SysDataSource</code>, and <code>$casing=camel</code> by default.</p>
+<ul>
+<li><code>get&lt;T&gt;()</code> returns a signal containing the default stream's array.</li>
+<li><code>getFirst&lt;T&gt;()</code> returns a signal containing the first item, or <code>null</code>.</li>
+<li><code>getMany&lt;T&gt;()</code> returns the underlying HTTP resource with the stream object, useful for named streams and explicit loading/error handling.</li>
+<li><code>params</code> supplies source configuration; it can also be a signal for reactive requests.</li>
+<li><code>fields</code> sends <code>$select</code>, <code>refresh</code> triggers reloading, and <code>streams: '*'</code> requests all streams.</li>
+<li><code>noCamel: true</code> omits <code>$casing=camel</code> for consumers which need the original casing.</li>
+</ul>
+<hr>
+<h2 id="history">History</h2>
+<ul>
+<li>Completed DataSource for UI contribution guidelines 2026-09-03</li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/2sic/2sxc-docs/blob/main/docs-src/pages/abyss/contribute/code/backend/datasource-for-ui/index.md/#L1" class="edit-link">Edit this page</a>
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          
+          <span>
+            Made by <a href="https://www.2sic.com">2sic</a>
+            with 💖 and
+            <a href="https://dotnet.github.io/docfx">docfx</a>
+            — 
+            for <a href="https://2sxc.org">2sxc</a>,
+            <a href="https://dnncommunity.org/">Dnn</a> 
+            and <a href="https://www.oqtane.org/">Oqtane</a>
+            — 
+            see also <a href="">2sxc Github</a> and <a href="https://blazor-cms.org">Blazor CMS</a>
+          </span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

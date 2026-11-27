@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html>
+  <!-- 2sxc docs -->
+  <head>
+    <meta charset="utf-8">
+      <title>Ambient Context Overrides — Deep Dive Architecture | 2sxc 22 for Dnn and Oqtane </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Ambient Context Overrides — Deep Dive Architecture | 2sxc 22 for Dnn and Oqtane ">
+      
+      <link rel="icon" href="../../../../../assets/favicon.ico">
+      <link rel="stylesheet" href="../../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/2sic/2sxc-docs/blob/main/docs-src/pages/abyss/contribute/code/backend/di/context-injection-deep-dive.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">      
+  </head>
+
+  <script type="module" src="./../../../../../public/docfx.min.js"></script>
+
+  <script>
+    const theme = localStorage.getItem('theme') || 'auto'
+    document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+  </script>
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=GTM-PH2TVNW"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'GTM-PH2TVNW');
+  </script>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../../../index.html">
+            <img id="logo" class="svg" src="../../../../../assets/logos/vcurrent/50.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+
+
+
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+
+                <a class="btn btn-sm border-0 text-nowrap version-button" xstyle="padding: 10px 0 0 0; width: 25px" href="https://go.2sxc.org/docs-versions" target="_blank">
+                  &nbsp; v22 <i class="bi bi-caret-down-fill fs-6"></i>
+                </a>
+              </form>
+
+
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" style="margin-top: -.65em; margin-left: -.8em" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        
+
+        <article data-uid="Abyss.Contribute.Code.Backend.DI.ContextInjectionDeepDive">
+<h1 id="ambient-context-overrides--deep-dive-architecture">Ambient Context Overrides — Deep Dive Architecture</h1>
+
+<div class="WARNING">
+<h5>Warning</h5>
+<p>This is meant for people who want to contribute to the underlying source code of 2sxc and EAV.</p>
+<p>If you only want to USE 2sxc / EAV, then <strong>you do NOT need this</strong>.</p>
+</div>
+
+<p>This document explains how ambient context overrides work under the hood across
+<code>ContextualServiceProvider</code> (<code>ISysServiceProvider</code>), <code>AmbientOverrideTracker</code>,
+<code>OverrideService&lt;T&gt;</code>, and <code>Ctx&lt;T&gt;</code> on top of
+<code>Microsoft.Extensions.DependencyInjection</code> (MS.DI).</p>
+<h2 id="1-architectural-overview--why-a-wrapper-exists">1. Architectural Overview &amp; Why a Wrapper Exists</h2>
+<p>Standard <code>Microsoft.Extensions.DependencyInjection</code> resolves services from a
+<code>ServiceProvider</code> or a scope (<code>ServiceProviderEngineScope</code>). MS.DI has no built-in
+concept of an <code>AsyncLocal</code>-scoped override stack that can be pushed and popped with
+<code>IDisposable</code> during a logical flow.</p>
+<p>To bridge this without rewriting MS.DI's container or scope engine, the architecture
+splits responsibilities into four parts:</p>
+<ol>
+<li><p><strong><code>AmbientOverrideTracker</code>:</strong> Holds the live per-flow override chain in an
+<code>AsyncLocal&lt;Entry?&gt;</code> singly-linked list, plus helpers to push, look up, count, format
+paths, and merge override chains.</p>
+</li>
+<li><p><strong><code>OverrideService&lt;TService&gt;</code>:</strong> Provides the typed entry point (<code>Use(...)</code>,
+<code>UseIfNotOverridden(...)</code>, <code>Register(...)</code>, <code>CurrentFactory</code>, <code>OverrideCount</code>,
+<code>OverridePath</code>) backed by a unique static <code>Key</code> object per closed generic type
+<code>TService</code>.</p>
+</li>
+<li><p><strong><code>ContextualServiceProvider</code> (<code>ISysServiceProvider</code>):</strong> Wraps an underlying MS.DI
+<code>IServiceProvider</code> (root or scoped), intercepts key framework interfaces and
+<code>ISysServiceProvider</code> requests, and ensures captured overrides are temporarily applied
+around <code>_inner</code> resolutions when needed.</p>
+</li>
+<li><p><strong><code>Ctx&lt;TService&gt;</code>:</strong> A transient wrapper that adapts
+<code>OverrideService&lt;CtxValue&lt;TService&gt;&gt;</code> into a clean contextual value (<code>Value</code>,
+<code>ValueOrNull</code>, <code>ValueOptional</code>, <code>IsSet</code>) with <code>.Use(...)</code> helpers.</p>
+</li>
+</ol>
+<h3 id="key-design-principle-_inner-still-instantiates-services">Key Design Principle: <code>_inner</code> Still Instantiates Services</h3>
+<p><code>ContextualServiceProvider</code> does <strong>not</strong> maintain a separate service registry or
+instantiate services itself. <code>_inner</code> (MS.DI's provider or scope) remains responsible for
+constructing objects, injecting constructor parameters, enforcing <code>Transient</code> / <code>Scoped</code> /
+<code>Singleton</code> lifetimes, and resolving keyed services.</p>
+<p><code>ContextualServiceProvider</code>'s job is to ensure that when <code>_inner</code> runs a factory delegate
+or constructor activator, the right override chain is present in
+<code>AmbientOverrideTracker.Current</code> for that call.</p>
+<h2 id="2-ambientoverridetracker--the-asynclocal-linked-list">2. <code>AmbientOverrideTracker</code> &amp; the <code>AsyncLocal</code> Linked List</h2>
+<h3 id="why-an-asynclocal-singly-linked-list">Why an <code>AsyncLocal</code> Singly-Linked List?</h3>
+<p><code>AsyncLocal&lt;T&gt;</code> automatically flows values across <code>await</code> continuations within the same
+async execution flow, while isolating sibling flows and parent/child async branches
+according to <code>ExecutionContext</code> semantics.</p>
+<p>Storing entries as an immutable-style singly-linked list (<code>Entry</code> pointing to <code>Parent</code>)
+makes pushing and popping cheap and predictable:</p>
+<ul>
+<li><p><strong>Push (<code>Use(...)</code>):</strong> Reads <code>previous = _current.Value</code>, computes
+<code>nextDepth = (previous?.Depth ?? 0) + 1</code>, sets
+<code>_current.Value = new Entry(key, factory, previous, nextDepth, callerName, hint)</code>, and
+returns a <code>Scope(previous)</code>.</p>
+</li>
+<li><p><strong>Pop (<code>Scope.Dispose()</code>):</strong> Restores <code>_current.Value = previous</code> (guarded so calling
+<code>Dispose()</code> more than once is idempotent).</p>
+</li>
+</ul>
+<h3 id="identity-keys-new-object">Identity Keys (<code>new object()</code>)</h3>
+<p>Each closed type <code>OverrideService&lt;TService&gt;</code> defines:</p>
+<pre><code class="lang-csharp">private static readonly object Key = new();
+
+</code></pre>
+<p>Because <code>AmbientOverrideTracker</code> matches entries using <code>ReferenceEquals(node.Key, key)</code>:</p>
+<ul>
+<li><p>Two different service types can never collide on <code>Key</code>.</p>
+</li>
+<li><p>Walking from <code>_current.Value</code> down <code>.Parent</code> and returning the first
+<code>ReferenceEquals(node.Key, key)</code> match naturally implements <strong>innermost-wins
+shadowing</strong> when the same <code>TService</code> is overridden multiple times in nested <code>using</code>
+blocks.</p>
+</li>
+</ul>
+<h3 id="diagnostics-overridecount-and-overridepath">Diagnostics: <code>OverrideCount</code> and <code>OverridePath</code></h3>
+<ul>
+<li><p><strong>Total depth vs. per-type count:</strong> <code>_current.Value?.Depth ?? 0</code> gives the total active
+stack depth across all service types in <code>O(1)</code>. Walking the chain and counting
+<code>ReferenceEquals(node.Key, key)</code> gives the per-type override count for
+<code>OverrideService&lt;TService&gt;.OverrideCount</code> without polluting counts across unrelated
+services.</p>
+</li>
+<li><p><strong>Path formatting:</strong> Walking <code>_current.Value</code> via <code>.Parent</code> visits entries from
+<strong>innermost to outermost</strong>. Reversing the collected labels before joining produces
+<strong>outermost-to-innermost</strong> order (<code>Outer -&gt; Inner</code>), matching how nested <code>using</code> blocks
+were entered.</p>
+</li>
+</ul>
+<h2 id="3-capturing-and-merging-overrides-in-contextualserviceprovider">3. Capturing and Merging Overrides in <code>ContextualServiceProvider</code></h2>
+<h3 id="why-snapshots-exist">Why Snapshots Exist</h3>
+<p>Sometimes a <code>ContextualServiceProvider</code> (or a lazy/deferred consumer holding one) is
+created inside an override block and resolved later—or resolved in a context where
+another override block is active.</p>
+<p>When a <code>ContextualServiceProvider</code> is constructed:</p>
+<pre><code class="lang-csharp">private readonly IServiceProvider _inner;
+private readonly AmbientOverrideTracker.Entry? _capturedOverrides;
+
+</code></pre>
+<p>It captures <code>AmbientOverrideTracker.Current</code> at construction time.</p>
+<h3 id="how-executewithoverrides-works">How <code>ExecuteWithOverrides</code> Works</h3>
+<p>When resolving a service or keyed service through <code>ContextualServiceProvider</code>:</p>
+<ol>
+<li><p>If <code>_capturedOverrides is null</code>, no snapshot overrides were captured when this
+provider was created, so it delegates directly to <code>_inner</code> using whatever is currently
+live in <code>AmbientOverrideTracker.Current</code>.</p>
+</li>
+<li><p>If <code>_capturedOverrides is not null</code>, it inspects <code>current = AmbientOverrideTracker.Current</code>:</p>
+<ul>
+<li><p>If <code>current is null</code>, <code>effective = _capturedOverrides</code>.</p>
+</li>
+<li><p>Otherwise, <code>effective = AmbientOverrideTracker.Merge(current, _capturedOverrides)</code>.</p>
+</li>
+</ul>
+</li>
+<li><p>It saves <code>previous = AmbientOverrideTracker.Current</code>, sets
+<code>AmbientOverrideTracker.Current = effective</code>, runs the underlying <code>_inner</code> resolution
+inside a <code>try</code>, and restores <code>AmbientOverrideTracker.Current = previous</code> in <code>finally</code>.</p>
+</li>
+</ol>
+<h3 id="how-mergebasechain-overlay-combines-chains">How <code>Merge(baseChain, overlay)</code> Combines Chains</h3>
+<p>Because both chains are singly-linked lists pointing toward <code>null</code> (or a shared ancestor),
+naive concatenation could duplicate shared tail nodes or leave stale <code>Depth</code> values.
+<code>Merge</code> walks the overlay chain and prepends unique nodes onto <code>baseChain</code> while
+recomputing <code>Depth</code> from the new <code>Parent</code>:</p>
+<ul>
+<li><p>If <code>overlay is null</code>, return <code>baseChain</code>.</p>
+</li>
+<li><p>If <code>baseChain is null</code> or <code>ReferenceEquals(overlay, baseChain)</code>, return <code>overlay</code> in <code>O(1)</code>.</p>
+</li>
+<li><p>Otherwise, recursively walk <code>current.Parent</code> until hitting <code>null</code> or
+<code>ReferenceEquals(current.Parent, baseChain)</code>, then construct new <code>Entry</code> nodes chained
+onto <code>baseChain</code> with <code>Depth = parent.Depth + 1</code>.</p>
+</li>
+</ul>
+<h2 id="4-special-cases-in-getservice-getkeyedservice-and-createscope">4. Special Cases in <code>GetService</code>, <code>GetKeyedService</code>, and <code>CreateScope</code></h2>
+<h3 id="short-circuiting-framework-interfaces-only">Short-Circuiting Framework Interfaces Only</h3>
+<p>In <code>GetService(Type serviceType)</code>:</p>
+<pre><code class="lang-csharp">if (serviceType == typeof(IServiceProvider) ||
+    serviceType == typeof(IKeyedServiceProvider) ||
+    serviceType == typeof(IServiceScopeFactory))
+{
+    return this;
+}
+
+</code></pre>
+<p>Returning <code>this</code> for these three interfaces prevents MS.DI extension methods (such as
+<code>GetKeyedServices&lt;T&gt;()</code> or <code>CreateAsyncScope()</code>) and <code>ActivatorUtilities</code> from falling
+through to <code>_inner</code> and receiving MS.DI's raw internal container/scope, which would bypass
+override restoration.</p>
+<h3 id="why-contextualserviceprovider-and-isysserviceprovider-are-not-short-circuited">Why <code>ContextualServiceProvider</code> and <code>ISysServiceProvider</code> Are <em>Not</em> Short-Circuited</h3>
+<p>Neither <code>typeof(ContextualServiceProvider)</code> nor <code>typeof(ISysServiceProvider)</code> is in the
+<code>return this;</code> guard:</p>
+<ul>
+<li><p>Requesting <code>ISysServiceProvider</code> (or <code>ContextualServiceProvider</code>) allows MS.DI to
+construct a <strong>fresh <code>ContextualServiceProvider</code> snapshot</strong> at that point in time,
+capturing <code>AmbientOverrideTracker.Current</code> as it exists <em>now</em>.</p>
+</li>
+<li><p>When <code>serviceType == typeof(ISysServiceProvider)</code> is handled, merging
+<code>_capturedOverrides</code> with <code>AmbientOverrideTracker.Current</code> preserves earlier captured
+overrides while adding any newly pushed overrides.</p>
+</li>
+</ul>
+<h3 id="scopes-createscope--iservicescopefactory">Scopes (<code>CreateScope</code> / <code>IServiceScopeFactory</code>)</h3>
+<p><code>ContextualServiceProvider</code> does <strong>not</strong> implement <code>IDisposable</code> because it is registered
+as <code>Transient</code> and does not own <code>_inner</code> (making a <code>Transient</code> service <code>IDisposable</code> in
+MS.DI also causes MS.DI to track/pin instances until scope/root disposal).</p>
+<p>Instead, <code>CreateScope()</code> creates a <code>ContextualServiceScope</code> wrapping <code>_inner.CreateScope()</code>
+and passing the merged override chain into the scoped <code>ContextualServiceProvider</code>.
+Disposing the <code>ContextualServiceScope</code> (sync or async) disposes <code>_innerScope</code> and all
+scoped services created within that scope.</p>
+<h2 id="5-how-ctxtservice-works-under-the-hood">5. How <code>Ctx&lt;TService&gt;</code> Works Under the Hood</h2>
+<p><code>Ctx&lt;TService&gt;</code> is a thin, self-contained layer built on top of
+<code>OverrideService&lt;TService&gt;</code> rather than a separate tracking mechanism.</p>
+<h3 id="the-ctxvaluetservice-trick">The <code>CtxValue&lt;TService&gt;</code> Trick</h3>
+<p><code>Ctx&lt;TService&gt;</code> stores its override under <code>OverrideService&lt;CtxValue&lt;TService&gt;&gt;</code> rather
+than <code>OverrideService&lt;TService&gt;</code> directly:</p>
+<ul>
+<li><p><code>Ctx&lt;TService&gt;.Use(value)</code> calls
+<code>OverrideService&lt;CtxValue&lt;TService&gt;&gt;.Use(new CtxValue&lt;TService&gt;(value))</code>.</p>
+</li>
+<li><p><code>Ctx&lt;TService&gt;.Use(valueFactory)</code> calls
+<code>OverrideService&lt;CtxValue&lt;TService&gt;&gt;.Use(_ =&gt; new CtxValue&lt;TService&gt;(valueFactory()))</code>.</p>
+</li>
+</ul>
+<p>Using <code>CtxValue&lt;TService&gt;</code> separates <strong>contextual values consumed via <code>Ctx&lt;T&gt;</code></strong> from
+<strong>standard DI service overrides registered via <code>OverrideService&lt;T&gt;.Register&lt;TDefault&gt;()</code></strong>,
+and allows distinguishing &quot;set to <code>null</code>&quot; (<code>IsSet == true</code>, <code>Value == null</code>) from &quot;never
+set&quot; (<code>_overrideFactoryAtCreation == null</code>).</p>
+<h3 id="snapshot-at-construction--accessor-semantics">Snapshot at Construction &amp; Accessor Semantics</h3>
+<p>When <code>new Ctx&lt;TService&gt;(ISysServiceProvider sp)</code> runs:</p>
+<ol>
+<li><p>It captures
+<code>_overrideFactoryAtCreation = OverrideService&lt;CtxValue&lt;TService&gt;&gt;.CurrentFactory</code> at
+the moment the <code>Ctx&lt;TService&gt;</code> instance is constructed.</p>
+</li>
+<li><p>When a consumer reads one of its properties:</p>
+<ul>
+<li><p><strong><code>IsSet</code>:</strong> Returns <code>_overrideFactoryAtCreation != null</code>.</p>
+</li>
+<li><p><strong><code>ValueOrNull</code>:</strong> If <code>_overrideFactoryAtCreation != null</code>, invokes
+<code>_overrideFactoryAtCreation(sp).Value</code> (memoized); otherwise throws
+<code>CtxNotAssignedException</code>.</p>
+</li>
+<li><p><strong><code>Value</code>:</strong> Evaluates <code>ValueOrNull</code> and throws <code>ArgumentNullException</code> if the result
+is <code>null</code>.</p>
+</li>
+<li><p><strong><code>ValueOptional</code>:</strong> Lazily invokes <code>_overrideFactoryAtCreation?.Invoke(sp).Value</code>
+(via <code>LazyGet&lt;TService?&gt;</code>) and returns <code>null</code> if no factory was present when
+<code>Ctx&lt;TService&gt;</code> was created.</p>
+</li>
+</ul>
+</li>
+</ol>
+<h2 id="6-subtle-edge-cases--why-they-happen">6. Subtle Edge Cases &amp; Why They Happen</h2>
+<ol>
+<li><p><strong>Resolving a service <em>before</em> <code>using (...)</code> and calling a method on it <em>inside</em> <code>using (...)</code>:</strong>
+<code>Ctx&lt;T&gt;</code> captures <code>_overrideFactoryAtCreation</code> when <code>Ctx&lt;T&gt;</code> is constructed. If a
+parent service (and its injected <code>Ctx&lt;T&gt;</code>) was already built outside the <code>using</code>
+block, calling a method on that parent inside the <code>using</code> block uses the <code>Ctx&lt;T&gt;</code>
+snapshot from construction time. Always resolve the target service or factory <em>inside</em>
+the <code>using</code> block.</p>
+</li>
+<li><p><strong>Scoped or Singleton caching in MS.DI:</strong>
+If a service is registered with <code>Scoped</code> lifetime and was already resolved once earlier
+in the same scope, MS.DI returns the cached instance from that scope's dictionary
+without invoking the registration factory again—even if a new
+<code>OverrideService&lt;T&gt;.Use(...)</code> scope is now active.</p>
+</li>
+<li><p><strong>Nested <code>Use(...)</code> scopes disposed out of order:</strong>
+Each <code>Use(...)</code> returns a <code>Scope</code> holding the <code>previous</code> <code>Entry?</code> reference from when
+that push occurred. Disposing scopes in LIFO (<code>using</code>) order cleanly unwinds each
+frame back to its predecessor. Disposing scopes out of order would restore an earlier
+<code>previous</code> pointer, so always rely on standard <code>using</code> blocks.</p>
+</li>
+<li><p><strong><code>UseIfNotOverridden</code> checks live state at call time:</strong>
+<code>IsOverridden</code> checks whether <code>CurrentFactory</code> is currently non-null on the live
+<code>AmbientOverrideTracker</code> chain when <code>UseIfNotOverridden(...)</code> is called. If an override
+is already active on the current flow, it returns <code>NoOpScope.Instance</code> without
+pushing a new <code>Entry</code>.</p>
+</li>
+</ol>
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/2sic/2sxc-docs/blob/main/docs-src/pages/abyss/contribute/code/backend/di/context-injection-deep-dive.md/#L1" class="edit-link">Edit this page</a>
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          
+          <span>
+            Made by <a href="https://www.2sic.com">2sic</a>
+            with 💖 and
+            <a href="https://dotnet.github.io/docfx">docfx</a>
+            — 
+            for <a href="https://2sxc.org">2sxc</a>,
+            <a href="https://dnncommunity.org/">Dnn</a> 
+            and <a href="https://www.oqtane.org/">Oqtane</a>
+            — 
+            see also <a href="">2sxc Github</a> and <a href="https://blazor-cms.org">Blazor CMS</a>
+          </span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
