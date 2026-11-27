@@ -1,5 +1,5 @@
 ---
-uid: Abyss.Contribute.Code.Backend.DataSourceForUi
+uid: Abyss.Contribute.Code.Backend.DataSourceForUi.Index
 ---
 
 # DataSource for UI
