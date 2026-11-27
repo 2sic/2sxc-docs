@@ -125,37 +125,42 @@ Example:</p>
 [Fact]
 public void SetReplaceOriginal()
 {
-</code></pre><h2 id="unit-tests-with-dependency-injection-by-namespace">Unit Tests With Dependency Injection <em>by Namespace</em></h2>
-<p>These tests need DI to be setup, but don't need any configuration (such as Database connections).</p>
-<p>First we need a startup class which does all the DI setup - in a Folder, so everything under it will use this:</p>
-<pre><code class="lang-csharp">using Microsoft.Extensions.DependencyInjection;
-using ToSic.Sys.Run.Startup;
+</code></pre><h2 id="unit-tests-with-dependency-injection-by-sub-class">Unit Tests With Dependency Injection <em>by Sub Class</em></h2>
+<p>Every test class can specify its own DI setup by using an <code>Startup</code> sub class.
+This is the preferred method for many isolated tests.
+To optimize this, we created a <code>QuickStartup</code> helper class.</p>
+<pre><code class="lang-csharp">using ToSic.Sys.Capabilities.SysFeatures;
 
-namespace ToSic.Sys.Services.Generator.WithOptions;
+namespace ToSic.Sys.Features.SysFeatures;
 
-public class Startup
+/// &lt;summary&gt;
+/// Test the standalone detectors.
+/// &lt;/summary&gt;
+public class DotNetSysFeaturesDetectors
 {
-    public void ConfigureServices(IServiceCollection services) =&gt;
-        services
-            .AddTransient&lt;MockServiceWithSetup&gt;()
-            .AddSysCore();
+    public class Startup() : QuickStartup(sc =&gt; sc.AddSysCapabilitiesAndSysCore());
+
+    [Theory]
+#if NETCOREAPP
+    [InlineData(true)]
+#else
+    [InlineData(false)]
+#endif
+    public void NetCoreDetector_MatchesTestRuntime(bool expected)
+        =&gt; Equal(expected, new SysFeatureDetectorNetCore().IsEnabled);
+
+    [Theory]
+#if NETCOREAPP
+    [InlineData(false)]
+#else
+    [InlineData(true)]
+#endif
+    public void NetFrameworkDetector_MatchesTestRuntime(bool expected)
+        =&gt; Equal(expected, new SysFeatureDetectorNetFramework().IsEnabled);
+
 }
 </code></pre>
-<div class="WARNING">
-<h5>Warning</h5>
-<p>We found that using setup in folders makes many tests hard to follow.
-So in most tests we're starting to apply a <code>Startup</code> class inside each test class, which makes it cleaner.</p>
-</div>
-<p>The tests in this folder and sub folders will automatically pick up the DI configuration from this startup class.
-This happens through the <strong>namespace</strong>, not through the physical folders.</p>
-<p>This setup allows you to quickly reuse a setup, and specify it to be very specific to all the tests in the same namespace.
-In will then be available as a service in the test.</p>
-<div class="WARNING">
-Warning
-<p>It looks like the sample you are looking for does not exist.</p>
-</div><h2 id="unit-tests-with-dependency-injection-by-sub-class">Unit Tests With Dependency Injection <em>by Sub Class</em></h2>
-<p>Every test class can specify its own DI setup by using an <code>Startup</code> sub class.
-This is the preferred method for many isolated tests, the syntax is like this:</p>
+<p>The more extensive syntax is like this:</p>
 <pre><code class="lang-csharp">/// &lt;summary&gt;
 /// Same Tests - but for the public ToModel()
 /// &lt;/summary&gt;
@@ -208,6 +213,33 @@ public class AccessItemsInAppState(IAppReaderFactory appReaderFactory, ITestOutp
 <h5>Tip</h5>
 <p>Where possible, the startup and fixture class should be a in a <code>...TestHelper</code>.</p>
 </div>
+<h2 id="unit-tests-with-dependency-injection-by-namespace-not-recommended">Unit Tests With Dependency Injection <em>by Namespace</em> (not recommended)</h2>
+<p>These tests need DI to be setup, but don't need any configuration (such as Database connections).</p>
+<p>First we need a startup class which does all the DI setup - in a Folder, so everything under it will use this:</p>
+<pre><code class="lang-csharp">using Microsoft.Extensions.DependencyInjection;
+using ToSic.Sys.Run.Startup;
+
+namespace ToSic.Sys.Services.Generator.WithOptions;
+
+public class Startup
+{
+    public void ConfigureServices(IServiceCollection services) =&gt;
+        services
+            .AddTransient&lt;MockServiceWithSetup&gt;()
+            .AddSysCore();
+}
+</code></pre>
+<div class="WARNING">
+<h5>Warning</h5>
+<p>We found that using setup in folders makes many tests hard to follow.
+So in most tests we're starting to apply a <code>Startup</code> class inside each test class, which makes it cleaner.</p>
+<p>So this is <strong>NOT Recommended</strong> for most tests.
+But we have a lot of older tests which still work like this.</p>
+</div>
+<p>The tests in this folder and sub folders will automatically pick up the DI configuration from this startup class.
+This happens through the <strong>namespace</strong>, not through the physical folders.</p>
+<p>This setup allows you to quickly reuse a setup, and specify it to be very specific to all the tests in the same namespace.
+It will then be available as a service in the test.</p>
 
 </article>
 
