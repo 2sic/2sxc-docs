@@ -107,7 +107,7 @@
 
 
   <h1 id="ToSic_Sxc_DataSources_CmsBlock" data-uid="ToSic.Sxc.DataSources.CmsBlock" class="text-break">
-Class CmsBlock  <a class="header-action link-secondary" title="View source" href="https://github.com/2sic/2sxc/blob/develop/Src/Sxc/ToSic.Sxc.Blocks/DataSources/CmsBlock/CmsBlock_InstanceBlock.cs/#L7"><i class="bi bi-code-slash"></i></a>
+Class CmsBlock  <a class="header-action link-secondary" title="View source" href="https://github.com/2sic/2sxc/blob/develop/Src/Sxc/ToSic.Sxc.Blocks/DataSources/CmsBlock/CmsBlock_GetStream.cs/#L10"><i class="bi bi-code-slash"></i></a>
   </h1>
 
   <div class="facts text-secondary">
@@ -260,21 +260,34 @@ public sealed class CmsBlock : DataSourceBase, IDataSource, IAppIdentity, IZoneI
 
   <a id="ToSic_Sxc_DataSources_CmsBlock__ctor_" data-uid="ToSic.Sxc.DataSources.CmsBlock.#ctor*"></a>
 
-  <h3 id="ToSic_Sxc_DataSources_CmsBlock__ctor_ToSic_Sxc_DataSources_CmsBlock_Dependencies_" data-uid="ToSic.Sxc.DataSources.CmsBlock.#ctor(ToSic.Sxc.DataSources.CmsBlock.Dependencies)">
-  CmsBlock(Dependencies)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/2sic/2sxc/blob/develop/Src/Sxc/ToSic.Sxc.Blocks/DataSources/CmsBlock/CmsBlock.cs/#L62"><i class="bi bi-code-slash"></i></a>
+  <h3 id="ToSic_Sxc_DataSources_CmsBlock__ctor_ToSic_Eav_DataSource_DataSourceBase_Dependencies_ToSic_Sys_DI_Ctx_ToSic_Sxc_Blocks_Sys_IBlock__ToSic_Sys_DI_LazySvc_ToSic_Sxc_Context_IModuleFactory__ToSic_Sys_DI_LazySvc_ToSic_Eav_Services_IDataSourcesService__ToSic_Eav_Apps_Sys_Work_AppWorkQuick_ToSic_Sxc_Blocks_Sys_Work_WorkBlocks__" data-uid="ToSic.Sxc.DataSources.CmsBlock.#ctor(ToSic.Eav.DataSource.DataSourceBase.Dependencies,ToSic.Sys.DI.Ctx{ToSic.Sxc.Blocks.Sys.IBlock},ToSic.Sys.DI.LazySvc{ToSic.Sxc.Context.IModuleFactory},ToSic.Sys.DI.LazySvc{ToSic.Eav.Services.IDataSourcesService},ToSic.Eav.Apps.Sys.Work.AppWorkQuick{ToSic.Sxc.Blocks.Sys.Work.WorkBlocks})">
+  CmsBlock(Dependencies, Ctx&lt;IBlock&gt;, LazySvc&lt;IModuleFactory&gt;, LazySvc&lt;IDataSourcesService&gt;, AppWorkQuick&lt;WorkBlocks&gt;)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/2sic/2sxc/blob/develop/Src/Sxc/ToSic.Sxc.Blocks/DataSources/CmsBlock/CmsBlock.cs/#L21"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 summary"><p>This data-source delivers the core data for a CMS Block. <br>
+It will look up the configuration in the CMS (like the Module-Settings in DNN) to determine what data is needed for the block. <br>
+Usually it will then find a reference to a ContentBlock, from which it determines what content-items are assigned. <br>
+It could also find that the template specifies a query, in which case it would retrieve that. <br>
+<em>Was previously called ModuleDataSource</em></p>
+</div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public CmsBlock(CmsBlock.Dependencies services)</code></pre>
+    <pre><code class="lang-csharp hljs">public CmsBlock(DataSourceBase.Dependencies services, Ctx&lt;IBlock&gt; blockCtx, LazySvc&lt;IModuleFactory&gt; moduleFactory, LazySvc&lt;IDataSourcesService&gt; dataSourceFactory, AppWorkQuick&lt;WorkBlocks&gt; workBlocks)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
-    <dt><code>services</code> <a class="xref" href="ToSic.Sxc.DataSources.CmsBlock.html">CmsBlock</a>.<a class="xref" href="ToSic.Sxc.DataSources.CmsBlock.html">Dependencies</a></dt>
+    <dt><code>services</code> <a class="xref" href="ToSic.Eav.DataSource.DataSourceBase.html">DataSourceBase</a>.<a class="xref" href="ToSic.Eav.DataSource.DataSourceBase.html">Dependencies</a></dt>
+    <dd></dd>
+    <dt><code>blockCtx</code> <a class="xref" href="ToSic.Sys.DI.Ctx-1.html">Ctx</a>&lt;<a class="xref" href="ToSic.Sxc.Blocks.Sys.IBlock.html">IBlock</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>moduleFactory</code> <a class="xref" href="ToSic.Sys.DI.LazySvc-1.html">LazySvc</a>&lt;<span class="xref">IModuleFactory</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>dataSourceFactory</code> <a class="xref" href="ToSic.Sys.DI.LazySvc-1.html">LazySvc</a>&lt;<a class="xref" href="ToSic.Eav.Services.IDataSourcesService.html">IDataSourcesService</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>workBlocks</code> <span class="xref">AppWorkQuick</span>&lt;<span class="xref">WorkBlocks</span>&gt;</dt>
     <dd></dd>
   </dl>
 
@@ -297,7 +310,7 @@ public sealed class CmsBlock : DataSourceBase, IDataSource, IAppIdentity, IZoneI
 
   <h3 id="ToSic_Sxc_DataSources_CmsBlock_ModuleId" data-uid="ToSic.Sxc.DataSources.CmsBlock.ModuleId">
   ModuleId
-  <a class="header-action link-secondary" title="View source" href="https://github.com/2sic/2sxc/blob/develop/Src/Sxc/ToSic.Sxc.Blocks/DataSources/CmsBlock/CmsBlock.cs/#L42"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/2sic/2sxc/blob/develop/Src/Sxc/ToSic.Sxc.Blocks/DataSources/CmsBlock/CmsBlock.cs/#L60"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>The instance-id of the CmsBlock (2sxc instance, DNN ModId). <br>
@@ -327,31 +340,28 @@ public int? ModuleId { get; set; }</code></pre>
 
 
 
-  <a id="ToSic_Sxc_DataSources_CmsBlock_OverrideView_" data-uid="ToSic.Sxc.DataSources.CmsBlock.OverrideView*"></a>
+  <h2 class="section" id="methods">Methods
+</h2>
 
-  <h3 id="ToSic_Sxc_DataSources_CmsBlock_OverrideView" data-uid="ToSic.Sxc.DataSources.CmsBlock.OverrideView">
-  OverrideView
-  <a class="header-action link-secondary" title="View source" href="https://github.com/2sic/2sxc/blob/develop/Src/Sxc/ToSic.Sxc.Blocks/DataSources/CmsBlock/CmsBlock_ConfigAndView.cs/#L55"><i class="bi bi-code-slash"></i></a>
+
+  <a id="ToSic_Sxc_DataSources_CmsBlock_SetupProvideOut_" data-uid="ToSic.Sxc.DataSources.CmsBlock.SetupProvideOut*"></a>
+
+  <h3 id="ToSic_Sxc_DataSources_CmsBlock_SetupProvideOut" data-uid="ToSic.Sxc.DataSources.CmsBlock.SetupProvideOut">
+  SetupProvideOut()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/2sic/2sxc/blob/develop/Src/Sxc/ToSic.Sxc.Blocks/DataSources/CmsBlock/CmsBlock.cs/#L47"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>This allows external settings to override the view given by the configuration. This is used to temporarily use an alternate view.
-For example, when previewing a different template.</p>
-</div>
+  <div class="markdown level1 summary"></div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public IView? OverrideView { get; set; }</code></pre>
+    <pre><code class="lang-csharp hljs">protected override void SetupProvideOut()</code></pre>
   </div>
 
 
 
 
 
-  <h4 class="section">Property Value</h4>
-  <dl class="parameters">
-    <dt><span class="xref">IView</span></dt>
-    <dd></dd>
-  </dl>
 
 
 
@@ -364,7 +374,7 @@ For example, when previewing a different template.</p>
 </article>
 
         <div class="contribution d-print-none">
-          <a href="https://github.com/2sic/2sxc/blob/develop/Src/Sxc/ToSic.Sxc.Blocks/DataSources/CmsBlock/CmsBlock_InstanceBlock.cs/#L7" class="edit-link">Edit this page</a>
+          <a href="https://github.com/2sic/2sxc/blob/develop/Src/Sxc/ToSic.Sxc.Blocks/DataSources/CmsBlock/CmsBlock_GetStream.cs/#L10" class="edit-link">Edit this page</a>
         </div>
 
 
