@@ -124,16 +124,25 @@
 <li><a class="xref" href="https://2sxc.org/en/apps/details/app/dotnet-project" title="icon:puzzle">Install DotNet-Project</a>first install the App Extension</li>
 <li><a class="xref" href="../../install/index.html" title="icon:journal-arrow-down">How to Install App Extensions</a> instructions for your first time</li>
 </ul>
-<p>Then</p>
+<p>Then (updated for v01.00.03)</p>
 <ol>
-<li>copy the files <code>app.sln</code> and <code>app.csproj</code> from the <code>templates</code> folder to your main app folder (or a specific edition-subfolder)</li>
+<li>copy the files <code>app.sln.template</code> and <code>app.csproj.template</code>
+from the <code>templates</code> folder to your main app folder (or a specific edition-subfolder)
+and rename them to <code>app.sln</code> and <code>app.csproj</code> respectively.</li>
 <li>restart VS Code</li>
 <li>if VS Code / C# Dev Kit asks which solution to load, choose the correct <code>app.sln</code> for the folder you want to work on</li>
 </ol>
 <div class="NOTE">
 <h5>Note</h5>
-<p>2sxc app setups contains multiple <code>.sln</code> files, so VS Code / C# Dev Kit should usually prompt you to choose one and remember that choice for the workspace.
+<p>Previously 2sxc app setups contained multiple <code>.sln</code> files because the ones in the <code>template</code> folder had the final name.
+Previously VS Code / C# Dev Kit should have prompted you to choose one and remember that choice for the workspace.
 If it does not load the correct solution reliably, use the <code>.NET: Open Solution</code> command and manually open the root <code>app.sln</code>.</p>
+<p>But ca. 2026-12 the behavior changed, causing various difficulties loading the code,
+so we renamed the originals to <code>.template</code>.
+Note that you can still have multiple <code>.sln</code> files in your project,
+but in that case you need to set the correct solution manually
+usually adding a <code>&quot;dotnet.defaultSolution&quot;: &quot;app.sln&quot;</code> in your workspace settings
+or in the <code>.vscode/settings.json</code> file of your project.</p>
 </div>
 <p>That's it - you should now have IntelliSense on all your C# and Razor files.</p>
 </section>
