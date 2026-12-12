@@ -154,7 +154,7 @@ public static class EntityListExtensions</code></pre>
 
   <h3 id="ToSic_Eav_Data_EntityListExtensions_Contains_System_Collections_Generic_IEnumerable_ToSic_Eav_Data_IEntity__System_Int32_" data-uid="ToSic.Eav.Data.EntityListExtensions.Contains(System.Collections.Generic.IEnumerable{ToSic.Eav.Data.IEntity},System.Int32)">
   Contains(IEnumerable&lt;IEntity&gt;, int)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/2sic/eav-server/blob/develop/ToSic.Eav.Data/Data/Extensions/EntityListExtensions_GetOne.cs/#L62"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/2sic/eav-server/blob/develop/ToSic.Eav.Data/Data/Extensions/EntityListExtensions_GetOne.cs/#L94"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Check if an entity is available.
@@ -275,7 +275,105 @@ Mainly used in special cases where published/unpublished are hidden/visible</p>
 
   <h3 id="ToSic_Eav_Data_EntityListExtensions_GetOne_System_Collections_Generic_IEnumerable_ToSic_Eav_Data_IEntity__System_Guid_" data-uid="ToSic.Eav.Data.EntityListExtensions.GetOne(System.Collections.Generic.IEnumerable{ToSic.Eav.Data.IEntity},System.Guid)">
   GetOne(IEnumerable&lt;IEntity&gt;, Guid)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/2sic/eav-server/blob/develop/ToSic.Eav.Data/Data/Extensions/EntityListExtensions_GetOne.cs/#L44"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/2sic/eav-server/blob/develop/ToSic.Eav.Data/Data/Extensions/EntityListExtensions_GetOne.cs/#L66"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>get an entity based on the guid - or exception if not found</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static IEntity GetOne(this IEnumerable&lt;IEntity&gt; list, Guid guid)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>list</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="ToSic.Eav.Data.IEntity.html">IEntity</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>guid</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.guid">Guid</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="ToSic.Eav.Data.IEntity.html">IEntity</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="ToSic_Eav_Data_EntityListExtensions_GetOne_System_Collections_Generic_IEnumerable_ToSic_Eav_Data_IEntity__System_Guid__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Changed in v23, kind of <strong>breaking</strong> but rarely used.
+Previously return <code>null</code> if not found, now throws an exception.
+Use <code>TryGetOne</code> if you want the old behavior.</p>
+</div>
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <a id="ToSic_Eav_Data_EntityListExtensions_GetOne_" data-uid="ToSic.Eav.Data.EntityListExtensions.GetOne*"></a>
+
+  <h3 id="ToSic_Eav_Data_EntityListExtensions_GetOne_System_Collections_Generic_IEnumerable_ToSic_Eav_Data_IEntity__System_Int32_" data-uid="ToSic.Eav.Data.EntityListExtensions.GetOne(System.Collections.Generic.IEnumerable{ToSic.Eav.Data.IEntity},System.Int32)">
+  GetOne(IEnumerable&lt;IEntity&gt;, int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/2sic/eav-server/blob/develop/ToSic.Eav.Data/Data/Extensions/EntityListExtensions_GetOne.cs/#L34"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get an entity with an entity-id - or exception if not found</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static IEntity GetOne(this IEnumerable&lt;IEntity&gt; list, int id)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>list</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="ToSic.Eav.Data.IEntity.html">IEntity</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>id</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="ToSic.Eav.Data.IEntity.html">IEntity</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="ToSic_Eav_Data_EntityListExtensions_GetOne_System_Collections_Generic_IEnumerable_ToSic_Eav_Data_IEntity__System_Int32__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Changed in v23, kind of <strong>breaking</strong> but rarely used.
+Previously return <code>null</code> if not found, now throws an exception.
+Use <code>TryGetOne</code> if you want the old behavior.</p>
+</div>
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <a id="ToSic_Eav_Data_EntityListExtensions_TryGetOne_" data-uid="ToSic.Eav.Data.EntityListExtensions.TryGetOne*"></a>
+
+  <h3 id="ToSic_Eav_Data_EntityListExtensions_TryGetOne_System_Collections_Generic_IEnumerable_ToSic_Eav_Data_IEntity__System_Guid_" data-uid="ToSic.Eav.Data.EntityListExtensions.TryGetOne(System.Collections.Generic.IEnumerable{ToSic.Eav.Data.IEntity},System.Guid)">
+  TryGetOne(IEnumerable&lt;IEntity&gt;, Guid)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/2sic/eav-server/blob/develop/ToSic.Eav.Data/Data/Extensions/EntityListExtensions_GetOne.cs/#L76"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>get an entity based on the guid - or null if not found</p>
@@ -283,7 +381,7 @@ Mainly used in special cases where published/unpublished are hidden/visible</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static IEntity? GetOne(this IEnumerable&lt;IEntity&gt; list, Guid guid)</code></pre>
+    <pre><code class="lang-csharp hljs">public static IEntity? TryGetOne(this IEnumerable&lt;IEntity&gt; list, Guid guid)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -310,11 +408,11 @@ Mainly used in special cases where published/unpublished are hidden/visible</p>
 
 
 
-  <a id="ToSic_Eav_Data_EntityListExtensions_GetOne_" data-uid="ToSic.Eav.Data.EntityListExtensions.GetOne*"></a>
+  <a id="ToSic_Eav_Data_EntityListExtensions_TryGetOne_" data-uid="ToSic.Eav.Data.EntityListExtensions.TryGetOne*"></a>
 
-  <h3 id="ToSic_Eav_Data_EntityListExtensions_GetOne_System_Collections_Generic_IEnumerable_ToSic_Eav_Data_IEntity__System_Int32_" data-uid="ToSic.Eav.Data.EntityListExtensions.GetOne(System.Collections.Generic.IEnumerable{ToSic.Eav.Data.IEntity},System.Int32)">
-  GetOne(IEnumerable&lt;IEntity&gt;, int)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/2sic/eav-server/blob/develop/ToSic.Eav.Data/Data/Extensions/EntityListExtensions_GetOne.cs/#L28"><i class="bi bi-code-slash"></i></a>
+  <h3 id="ToSic_Eav_Data_EntityListExtensions_TryGetOne_System_Collections_Generic_IEnumerable_ToSic_Eav_Data_IEntity__System_Int32_" data-uid="ToSic.Eav.Data.EntityListExtensions.TryGetOne(System.Collections.Generic.IEnumerable{ToSic.Eav.Data.IEntity},System.Int32)">
+  TryGetOne(IEnumerable&lt;IEntity&gt;, int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/2sic/eav-server/blob/develop/ToSic.Eav.Data/Data/Extensions/EntityListExtensions_GetOne.cs/#L44"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Get an entity with an entity-id - or null if not found</p>
@@ -322,7 +420,7 @@ Mainly used in special cases where published/unpublished are hidden/visible</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static IEntity? GetOne(this IEnumerable&lt;IEntity&gt; list, int id)</code></pre>
+    <pre><code class="lang-csharp hljs">public static IEntity? TryGetOne(this IEnumerable&lt;IEntity&gt; list, int id)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
