@@ -3,42 +3,29 @@
 
 #### Highlights
 
-<!-- 1. 💃🏼 Models API
-1. New App Extension **vCard**
-1. Linux support for Oqtane
-1. Container support for Oqtane
-1. ImageFlow v2.3.1-RC01 now with new `c=x1,y1,x2,y2` and `c.gravity=x,y` crop option for ImageFlow - see [docs](https://github.com/imazen/imageflow/issues/602)
-1. Minimum DNN ☢️ now v10.01.00; .net 4.8 (from 4.7.2)
-1. Minimum Oqtane ☢️ now v10.02.00 to support multi-language, but we recommend the latest version of Oqtane -->
+1. 🆔 Unique value on fields can be enforced, and are auto-enforced on `url` fields.
+1. Data tables now show two columns for used/uses to better indicate relationships and improve sorting by this criteria.
+1. ✈️ Copilot model generator can now auto-generate models when content-types or fields change.
+1. Preparing for LTS - probably in January.
 
-#### Other
+#### Razor and Code Enhancements 🪒
 
-
-#### Copilot Enhancements ✈️
-
-<!-- 1. ✈️ Data Copilot should not generate Ephemeral fields
-1. ✈️ Data Copilot better detects entity-fields and the expected data type within
-1. ✈️ Data Copilot auto-generate models on changes (WIP / BETA) - ATM for changes in ContentType (like name) and for changes in field names -->
-
-#### App Enhancements
-
-<!-- 1. Changed all apps to build with Vite -->
+1. 🪒 New `MyModel.Get<T>()` method without key name, for objects which have a single instance of the specified type.
+1. 🪒 New `MyModel.GetService<T>()` method to get or create a service, possibly reusing a previously passed in service.
+1. 🧑🏼‍💻 New Interface `ICustomModel` to mark all custom models and typed-models for easier type-checking.
 
 #### Bugfixes
 
-<!-- 1. 🪲 Quick-Dialog had timing issues, so it sometimes didn't appear as expected -->
+1. 🪲 Mini bug, in some cases SysData didn't return a needed guid. This affected sharing field definitions.
+1. 🪲 Fix extension release notes were not showing up.
 
 #### Toolbars
 
 <!-- 1. ✏️ Improve icon assignment - especially for entity-fields with multiple target types to pick up the right one from the configurations -->
 
-#### DNN ☢️
-
-<!-- 1. Performance improvements loading Razor; we discovered a piece of code reviewing all registered assemblies during page load which we could reduce to once per system start. -->
-
 #### Oqtane 🩸
 
-<!-- 1. 🩸 Support the new Multi-Language system of Oqtane (note that it's still very buggy, because the Oqtane implementation is buggy) -->
+1. 🩸 Support for Oqtane full-text search using the same mechanism as DNN.
 
 #### Tutorial Enhancements
 
@@ -49,7 +36,10 @@
 
 #### Internal and Code Hygiene
 
-<!-- 1. Entity Framework: Disabled MARS (Multiple Action Result Sets) -->
-
+1. AppsCache and Web Farm Cache now use newer DI mechanisms.
+1. Drop exotic DI implementation pattern which was similar to Keyed Services.
+1. Drop user name in generated code files to reduce git-changes for otherwise non-changing files.
+1. Improve code internals so all services are not HTTP aware, but only convert to real downloads or http-errors at the edge.
+1. Order stream names in query designer.
 
 [!include["Breaking Changes"](./_brc00.00.md)]
