@@ -3,6 +3,7 @@
 
 We marked the breaking changes like this
 
+* 🛑 things which are more likely to affect you
 * ⚠️ things which may affect you
 * ⬇️ things which are extremely unlikely to affect you
 
