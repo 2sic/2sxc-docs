@@ -1,5 +1,5 @@
 
-### 2sxc v23.00.00 (2026-12-18)
+### 2sxc v23.00.00 (2026-12-21)
 
 #### Highlights
 
@@ -21,7 +21,9 @@
 
 #### Toolbars
 
-<!-- 1. ✏️ Improve icon assignment - especially for entity-fields with multiple target types to pick up the right one from the configurations -->
+1. ⏯️ Toolbars now show dual-icons with the custom icon and the action; but developers can reconfigure what should happen in the ToolbarApi.
+1. ⏯️ Toolbar API now has a new `Branch()` method to create conditional branches for toolbars.
+1. ⏯️ Toolbar Metadata now allows the same configuration to be used for many buttons, making it easier to use icons.
 
 #### Oqtane 🩸
 
@@ -41,5 +43,6 @@
 1. Drop user name in generated code files to reduce git-changes for otherwise non-changing files.
 1. Improve code internals so all services are not HTTP aware, but only convert to real downloads or http-errors at the edge.
 1. Order stream names in query designer.
+1. Updated a lot of dependencies; especially .net core dependencies reporting issues
 
 [!include["Breaking Changes"](./_brc00.00.md)]
