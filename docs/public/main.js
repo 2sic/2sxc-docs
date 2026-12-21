@@ -6587,7 +6587,7 @@ var Z = {
 	}
 }, Mt = {
 	name: "2sxc-docs",
-	version: "21.00.00",
+	version: "23.00.00",
 	description: "",
 	templateName: "2sxc",
 	enableDebug: !1,
